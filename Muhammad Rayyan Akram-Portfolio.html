@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Rayyan Akram — AI, Automation &amp; Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#09090B',
+            bgSurface: '#0F1117',
+            bgCard: '#0D131F',
+            cyanAccent: '#38BDF8',
+            blueAccent: '#2563EB',
+            textMain: '#F8FAFC',
+            textMuted: '#94A3B8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .subtle-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    }
+    .field-note-card {
+      background: linear-gradient(160deg, #0E1525 0%, #090A0F 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .field-note-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.48);
+    }
+    .work-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-card:hover .work-visual {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .work-card:hover .arrow-diag {
+      transform: translate(3px, -3px);
+    }
+    .arrow-diag {
+      transition: transform 0.25s ease;
+    }
+    .tech-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .tech-chip:hover {
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#38BDF8] selection:text-[#09090B]">
+
+  <!-- Top Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent">
+    <div id="scrollBar" class="h-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] w-0"></div>
+  </div>
+
+  <!-- Minimalist Sticky Header (No "ai_" logo) -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+        <span class="font-display font-medium text-sm sm:text-base text-white group-hover:text-[#38BDF8] transition-colors truncate max-w-[210px] sm:max-w-none">
+          Muhammad Rayyan Akram
+        </span>
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm text-[#94A3B8]">
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#work" class="hover:text-white transition-colors">Work</a>
+          <a href="#automation" class="hover:text-white transition-colors">Automation</a>
+          <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        </nav>
+        <span class="hidden md:inline-block h-4 w-[1px] bg-white/15"></span>
+        <a href="mailto:rayyanakram290@gmail.com" class="hidden sm:flex text-white hover:text-[#38BDF8] transition-colors items-center gap-1.5 font-medium">
+          <span>Let's talk</span>
+          <span class="text-[#38BDF8]">↗</span>
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 border border-white/15 text-white hover:border-[#38BDF8] transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0F1117] border-b border-white/10 px-5 py-4 space-y-3 text-sm">
+      <a href="#work" onclick="closeMobileMenu()" class="block py-1.5 text-[#94A3B8] hover:text-white">01 / Selected Work</a>
+      <a href="#automation" onclick="closeMobileMenu()" class="block py-1.5 text-[#94A3B8] hover:text-white">02 / Automation &amp; MCP</a>
+      <a href="#experience" onclick="closeMobileMenu()" class="block py-1.5 text-[#94A3B8] hover:text-white">03 / Experience</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block py-1.5 text-[#94A3B8] hover:text-white">04 / About &amp; Education</a>
+      <a href="#skills" onclick="closeMobileMenu()" class="block py-1.5 text-[#94A3B8] hover:text-white">05 / Capabilities</a>
+      <div class="pt-2 border-t border-white/10">
+        <a href="mailto:rayyanakram290@gmail.com" class="inline-flex items-center gap-2 text-[#38BDF8] font-mono text-xs py-1">
+          <span>rayyanakram290@gmail.com</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative min-h-[90vh] pt-28 sm:pt-32 pb-16 sm:pb-20 flex items-center border-b border-white/[0.08] overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#2563EB]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+      <!-- Left Column: Name + Description + Actions -->
+      <div class="lg:col-span-7">
+        <h1 class="hero-anim font-display font-semibold text-4xl sm:text-6xl lg:text-[4.5rem] tracking-[-0.03em] leading-[1.08] text-white mb-6 sm:mb-8">
+          <span class="block">Muhammad</span>
+          <span class="block mt-1">
+            Rayyan <span class="font-serif italic font-normal text-[#38BDF8] text-[1.08em] ml-1">Akram.</span>
+          </span>
+        </h1>
+
+        <p class="hero-anim max-w-xl text-base sm:text-lg text-[#94A3B8] leading-relaxed mb-8 sm:mb-10">
+          Associate Software Developer &amp; Project Manager at <span class="text-white font-medium">CNS Engineering</span> and <span class="text-white font-medium">BSc Computer Science</span> graduate from <span class="text-white font-medium">FAST NUCES</span>. Building Generative AI systems, agentic automation pipelines with Claude, Codex &amp; MCPs, full-stack products, and 3D browser games.
+        </p>
+
+        <div class="hero-anim flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
+          <a href="#work" class="px-6 py-3.5 rounded-[4px] bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#09090B] font-semibold text-sm transition-colors flex items-center justify-center gap-2.5">
+            <span>Explore my work</span>
+            <span>↗</span>
+          </a>
+          <a href="mailto:rayyanakram290@gmail.com" class="px-6 py-3.5 rounded-[4px] border border-white/15 hover:border-[#38BDF8]/60 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2.5">
+            <span>rayyanakram290@gmail.com</span>
+            <span class="text-[#38BDF8]">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Engineering Field Notes Card -->
+      <div class="lg:col-span-5 hero-anim">
+        <div class="field-note-card rounded-md p-5 sm:p-7 lg:rotate-[2.5deg] max-w-md mx-auto">
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase mb-5">
+            <span>Engineering Field Notes</span>
+            <span id="noteCounter">01 — 04</span>
+          </div>
+
+          <!-- Interactive Wireframe Architectural Diagram -->
+          <div class="relative h-48 sm:h-56 rounded border border-[#38BDF8]/20 bg-[#090B10] subtle-grid flex items-center justify-center overflow-hidden mb-6">
+            <svg class="w-full h-full p-4" viewBox="0 0 360 200">
+              <polygon points="180,28 295,100 180,172 65,100" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1"/>
+              <polygon points="180,46 268,100 180,154 92,100" fill="none" stroke="rgba(56,189,248,0.34)" stroke-width="1"/>
+              <polygon points="180,64 241,100 180,136 119,100" fill="none" stroke="rgba(56,189,248,0.48)" stroke-width="1"/>
+              <polygon points="180,82 214,100 180,118 146,100" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.2"/>
+              <line x1="65" y1="100" x2="295" y2="100" stroke="rgba(56,189,248,0.2)" stroke-dasharray="3 3"/>
+              <line x1="180" y1="28" x2="180" y2="172" stroke="rgba(56,189,248,0.2)" stroke-dasharray="3 3"/>
+              <circle cx="180" cy="100" r="4" fill="#38BDF8"/>
+              <circle cx="65" cy="100" r="2.5" fill="#38BDF8"/>
+              <circle cx="295" cy="100" r="2.5" fill="#38BDF8"/>
+
+              <text x="32" y="92" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">INPUT</text>
+              <text x="302" y="96" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">OUTPUT</text>
+              <text x="158" y="188" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">EXECUTE</text>
+            </svg>
+          </div>
+
+          <div class="text-center space-y-1.5 mb-6">
+            <div id="noteLabel" class="font-mono text-[10px] tracking-widest uppercase text-[#38BDF8]">Agentic Systems &amp; Automation</div>
+            <div id="noteTitle" class="font-display font-semibold text-lg sm:text-xl text-white">Claude · Codex · MCPs</div>
+            <div id="noteSub" class="font-mono text-[11px] sm:text-xs text-[#94A3B8]">tool orchestration · excel mcp · playwright</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-4 border-t border-white/10 font-mono text-[11px]">
+            <button onclick="switchNote(0)" id="tabNote0" class="text-left text-white flex items-center gap-2 py-0.5">
+              <span class="text-[#38BDF8]">01</span> Agentic Systems &amp; Automation
+            </button>
+            <button onclick="switchNote(1)" id="tabNote1" class="text-left text-[#94A3B8] hover:text-white flex items-center gap-2 py-0.5 transition-colors">
+              <span class="text-[#38BDF8]">02</span> Generative AI
+            </button>
+            <button onclick="switchNote(2)" id="tabNote2" class="text-left text-[#94A3B8] hover:text-white flex items-center gap-2 py-0.5 transition-colors">
+              <span class="text-[#38BDF8]">03</span> Software Engineering
+            </button>
+            <button onclick="switchNote(3)" id="tabNote3" class="text-left text-[#94A3B8] hover:text-white flex items-center gap-2 py-0.5 transition-colors">
+              <span class="text-[#38BDF8]">04</span> Game Development
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 01: Selected Work -->
+  <section id="work" class="py-20 sm:py-24 lg:py-32 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16 reveal-block">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8] block mb-3">01 / Selected Work</span>
+          <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight text-white">Systems, architected end-to-end.</h2>
+        </div>
+        <span class="font-mono text-xs text-[#38BDF8] flex items-center gap-1.5">
+          <span>7 core builds</span>
+          <span>↗</span>
+        </span>
+      </div>
+
+      <!-- 2-Column Architectural Project Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-14 sm:gap-y-16">
+
+        <!-- Project 01: Agentic AI Chatbot - Med 360 -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6 relative overflow-hidden">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>PYTHON · HUGGING FACE · CLAUDE MCP</span>
+              <span class="text-[#38BDF8] shrink-0">VOICE + GUIDED</span>
+            </div>
+
+            <div class="my-5 sm:my-auto flex flex-col items-center gap-3 sm:gap-4">
+              <div class="font-mono text-xl sm:text-2xl text-[#38BDF8]/80 tracking-widest">{ }</div>
+              <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 font-mono text-[11px] w-full sm:w-auto justify-center">
+                <span class="px-3 py-1.5 sm:py-2 border border-[#38BDF8]/35 bg-[#09090B] text-white text-center w-full sm:w-auto">VOICE / CHAT</span>
+                <span class="h-3 w-[1px] sm:h-[1px] sm:w-5 bg-[#38BDF8]/40"></span>
+                <span class="px-3 py-1.5 sm:py-2 border border-[#38BDF8] bg-[#0D131F] text-[#38BDF8] text-center w-full sm:w-auto">MED 360 AI</span>
+                <span class="h-3 w-[1px] sm:h-[1px] sm:w-5 bg-[#38BDF8]/40"></span>
+                <span class="px-3 py-1.5 sm:py-2 border border-[#38BDF8]/35 bg-[#09090B] text-white text-center w-full sm:w-auto">EXCEL MCP</span>
+              </div>
+            </div>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              Automated Answer-Sheet Generation
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Agentic AI &amp; MCP Automation · 2026</span>
+            <span class="text-[#38BDF8]">01</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              Agentic AI Chatbot — Med 360
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            AI patient-intake assistant built with a JavaScript frontend and Python backend, supporting guided step-by-step Q&amp;A or freeform paragraph input with voice support, connected to an <span class="text-white">MS Excel MCP server with Claude</span> to eliminate manual data entry.
+          </p>
+        </article>
+
+        <!-- Project 02: SahulatKar - BNPL Platform -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6 relative overflow-hidden">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>REACT · NODE.JS · POSTGRESQL</span>
+              <span class="text-[#38BDF8] shrink-0">PLAYWRIGHT BOT</span>
+            </div>
+
+            <div class="my-5 sm:my-auto space-y-3 max-w-sm mx-auto w-full">
+              <div class="grid grid-cols-3 gap-2 font-mono text-[10px] sm:text-[11px]">
+                <div class="p-2 sm:p-2.5 bg-[#09090B] border border-white/10">
+                  <div class="text-[9px] text-[#94A3B8]">CREDIT API</div>
+                  <div class="text-white mt-0.5">Verified ✓</div>
+                </div>
+                <div class="p-2 sm:p-2.5 bg-[#09090B] border border-[#38BDF8]/40">
+                  <div class="text-[9px] text-[#38BDF8]">VIRTUAL CARD</div>
+                  <div class="text-white mt-0.5">•••• 4829</div>
+                </div>
+                <div class="p-2 sm:p-2.5 bg-[#09090B] border border-white/10">
+                  <div class="text-[9px] text-[#94A3B8]">EXECUTION</div>
+                  <div id="pwBadge" class="text-[#38BDF8] mt-0.5">Headless</div>
+                </div>
+              </div>
+              <button onclick="simulateCheckout()" class="w-full py-2.5 border border-[#38BDF8]/40 hover:bg-[#38BDF8] hover:text-[#09090B] text-[#38BDF8] font-mono text-[11px] transition-colors">
+                Run Headless Playwright Purchase Flow ↗
+              </button>
+            </div>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              Full-Stack BNPL + Agentic Checkout
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Fintech &amp; Browser Automation · 2026</span>
+            <span class="text-[#38BDF8]">02</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              SahulatKar — BNPL Platform
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Full-stack Buy Now, Pay Later platform with secure RESTful APIs for authentication, credit management, transaction processing, virtual card issuance, and an <span class="text-white">Agentic Execution Engine</span> using headless Microsoft Playwright.
+          </p>
+        </article>
+
+        <!-- Project 03: Vision Language Model (VLM) Fine-Tuning -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>PYTHON · PYTORCH · HUGGING FACE</span>
+              <span class="text-[#38BDF8] shrink-0">4-BIT QLORA PEFT</span>
+            </div>
+
+            <pre class="my-5 sm:my-auto font-mono text-[10px] sm:text-[11px] text-[#38BDF8] bg-[#09090B] p-3.5 sm:p-4 border border-white/10 overflow-x-auto leading-relaxed">{
+  "pipeline": "VLM-Document-Parser",
+  "method": "QLoRA (Low-Rank Adaptation)",
+  "input": "unstructured_scan.png",
+  "output": "validated_structured_json"
+}</pre>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              Parameter-Efficient Multimodal Fine-Tuning
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Generative AI &amp; Multimodal · 2025</span>
+            <span class="text-[#38BDF8]">03</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              Vision-Language Model — QLoRA Fine-Tuning
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Fine-tuned a pretrained Vision-Language Model using <span class="text-white">QLoRA</span> to convert raw document images into structured JSON outputs, significantly reducing GPU memory and compute overhead compared to full fine-tuning.
+          </p>
+        </article>
+
+        <!-- Project 04: CycleGAN Image-to-Image Translation -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>PYTHON · PYTORCH · FP16 MIXED PRECISION</span>
+              <span id="cycleVal" class="text-[#38BDF8] shrink-0">Synthesis: 70%</span>
+            </div>
+
+            <div class="my-5 sm:my-auto space-y-3">
+              <div class="relative h-28 bg-[#09090B] border border-white/10 overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 360 110">
+                  <path d="M30 92 L95 28 L160 92 Z M130 92 L210 22 L290 92 Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <g id="cyclePhoto" style="opacity: 0.7;">
+                    <rect width="360" height="110" fill="rgba(56, 189, 248, 0.14)"/>
+                    <path d="M30 92 L95 28 L160 92 Z" fill="#172554"/>
+                    <path d="M130 92 L210 22 L290 92 Z" fill="#1D4ED8"/>
+                    <circle cx="305" cy="30" r="11" fill="#38BDF8"/>
+                  </g>
+                </svg>
+              </div>
+              <input id="cycleRange" type="range" min="0" max="100" value="70" class="w-full accent-[#38BDF8] cursor-pointer" />
+            </div>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              ResNet Generators + PatchGAN Discriminators
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Generative AI &amp; Vision · 2025</span>
+            <span class="text-[#38BDF8]">04</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              CycleGAN Sketch-to-Photo Translation
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Developed an unpaired image-to-image translation system using <span class="text-white">cycle consistency and identity loss</span> with ResNet generators, PatchGAN discriminators, and mixed-precision training to convert sketches into realistic images.
+          </p>
+        </article>
+
+        <!-- Project 05: Surreal Ops ERP -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>NEXT.JS · TYPESCRIPT · SUPABASE</span>
+              <span class="text-[#38BDF8] shrink-0">75% / 25% SPLIT</span>
+            </div>
+
+            <div class="my-5 sm:my-auto bg-[#09090B] border border-white/10 p-4 font-mono text-xs space-y-2.5">
+              <div class="flex justify-between text-[#94A3B8] border-b border-white/10 pb-2">
+                <span>CONSIGNMENT LEDGER</span>
+                <span class="text-[#38BDF8]">BAKED RETAIL</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8]">Surreal Net Revenue</span>
+                <span class="text-white">75.0%</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8]">Inflation Cost Tracking</span>
+                <span class="text-[#38BDF8]">Dynamic SKU Weights</span>
+              </div>
+            </div>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              Operations, Batch Costing &amp; Audit ERP
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Software Engineering · 2026</span>
+            <span class="text-[#38BDF8]">05</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              Surreal Ops — Production &amp; Consignment ERP
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            End-to-end operations, ingredient batch costing, inventory audit, and consignment ledger built for <span class="text-white">Surreal</span> (stocked at partner store <span class="text-white">Baked</span> under a 75%/25% split) with per-flavor recipe weights and inflation pricing controls.
+          </p>
+        </article>
+
+        <!-- Project 06: 3D Browser Game Development -->
+        <article class="work-card reveal-block group">
+          <div class="work-visual min-h-[17rem] sm:h-72 rounded-md bg-[#0D131F] border border-white/10 subtle-grid p-5 sm:p-6 flex flex-col justify-between mb-6">
+            <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] gap-2">
+              <span>THREE.JS · WEBGL · PHYSICS LOOP</span>
+              <span class="text-[#38BDF8] shrink-0">60 FPS BROWSER</span>
+            </div>
+
+            <div class="my-5 sm:my-auto bg-[#09090B] border border-white/10 p-4 font-mono text-xs space-y-2.5">
+              <div class="flex justify-between text-[#94A3B8] border-b border-white/10 pb-2">
+                <span>GAME ENGINE TELEMETRY</span>
+                <span class="text-[#38BDF8]">ZERO-INSTALL</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8]">3D Night Drift &amp; Racing</span>
+                <span class="text-white">Custom Tire Slip Physics</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#94A3B8]">FPS &amp; Arcade Shooters</span>
+                <span class="text-[#38BDF8]">Raycasting + Shaders</span>
+              </div>
+            </div>
+
+            <div class="text-center font-mono text-[10px] tracking-widest text-[#94A3B8] uppercase">
+              3D Drift Racing, FPS &amp; Arcade Web Games
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#94A3B8] mb-2">
+            <span>Game Development · 2026</span>
+            <span class="text-[#38BDF8]">06</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <h3 class="font-display font-semibold text-xl sm:text-2xl text-white group-hover:text-[#38BDF8] transition-colors">
+              3D WebGL Drift Racing &amp; Arcade Engine
+            </h3>
+            <span class="arrow-diag text-[#38BDF8] text-lg">↗</span>
+          </div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed">
+            Built browser-native 3D night-time drift and street racing games, realistic first-person shooters, and arcade space shooters featuring custom rigid-body vehicle physics, dynamic lighting, and 60 FPS WebGL rendering.
+          </p>
+        </article>
+
+        <!-- Project 07: PlayOps — Modular Venue Management & Booking Platform (Full Width) -->
+        <article class="work-card reveal-block group lg:col-span-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-5 sm:p-8 rounded-md bg-[#0D131F] border border-white/10 subtle-grid">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between lg:justify-start gap-3 font-mono text-[11px] uppercase tracking-wider text-[#38BDF8]">
+                <span>07 · Modular Venue &amp; Court Booking Architecture · 2026</span>
+                <span class="arrow-diag text-base">↗</span>
+              </div>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white group-hover:text-[#38BDF8] transition-colors">
+                PlayOps — Modular Venue Management &amp; Booking Platform
+              </h3>
+              <p class="text-sm text-[#94A3B8] leading-relaxed">
+                Foundational multi-venue court scheduling and operations framework engineered in <span class="text-white">Next.js, TypeScript, and Supabase PostgreSQL</span>. Combines reusable relational database schemas, Row-Level Security role-based access control (RBAC), real-time slot locking with advance payment verification, and an executive venue owner dashboard.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-[#94A3B8]">
+                <span class="tech-chip px-2.5 py-1">Next.js</span>
+                <span class="tech-chip px-2.5 py-1">TypeScript</span>
+                <span class="tech-chip px-2.5 py-1">Supabase RLS &amp; RBAC</span>
+                <span class="tech-chip px-2.5 py-1">Advance Slot Booking</span>
+                <span class="tech-chip px-2.5 py-1">Owner Analytics</span>
+              </div>
+            </div>
+
+            <!-- Interactive Court Slot & Role Simulator -->
+            <div class="lg:col-span-5 bg-[#09090B] border border-white/10 p-4 sm:p-5 font-mono text-xs space-y-3.5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <span class="text-[#94A3B8] text-[11px]">PLAYOPS // LIVE COURT ENGINE</span>
+                <button onclick="togglePlayOpsRole()" id="playopsRoleBtn" class="px-2.5 py-1 bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-[#38BDF8] text-[10px] hover:bg-[#38BDF8] hover:text-[#09090B] transition-colors">
+                  RBAC: Owner
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2" id="playopsSlots">
+                <button onclick="toggleSlot(this)" data-booked="true" class="p-2.5 border border-[#38BDF8]/50 bg-[#0D131F] text-left transition-colors">
+                  <div class="text-[10px] text-[#38BDF8]">COURT 01 · 19:00</div>
+                  <div class="text-white text-[11px] mt-0.5">Booked · Adv Paid</div>
+                </button>
+                <button onclick="toggleSlot(this)" data-booked="false" class="p-2.5 border border-white/15 bg-[#09090B] text-left hover:border-[#38BDF8]/50 transition-colors">
+                  <div class="text-[10px] text-[#94A3B8]">COURT 01 · 20:00</div>
+                  <div class="text-[#94A3B8] text-[11px] mt-0.5">Available · Tap</div>
+                </button>
+                <button onclick="toggleSlot(this)" data-booked="false" class="p-2.5 border border-white/15 bg-[#09090B] text-left hover:border-[#38BDF8]/50 transition-colors">
+                  <div class="text-[10px] text-[#94A3B8]">COURT 02 · 20:00</div>
+                  <div class="text-[#94A3B8] text-[11px] mt-0.5">Available · Tap</div>
+                </button>
+                <button onclick="toggleSlot(this)" data-booked="true" class="p-2.5 border border-[#38BDF8]/50 bg-[#0D131F] text-left transition-colors">
+                  <div class="text-[10px] text-[#38BDF8]">COURT 02 · 21:00</div>
+                  <div class="text-white text-[11px] mt-0.5">Booked · Adv Paid</div>
+                </button>
+              </div>
+
+              <div id="playopsStatus" class="flex justify-between text-[11px] pt-2 border-t border-white/10 text-[#94A3B8]">
+                <span>Active Slots: <span id="playopsCount" class="text-white">2 / 4</span></span>
+                <span id="playopsSummary" class="text-[#38BDF8]">Advance Collected: PKR 4,000</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Dedicated Automation & Agentic Workflows -->
+  <section id="automation" class="py-20 sm:py-24 lg:py-32 border-b border-white/[0.08] bg-[#0B0D12]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 reveal-block">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8] block mb-3">02 / Automation &amp; Agentic Workflows</span>
+          <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight text-white">Eliminating manual bottlenecks.</h2>
+        </div>
+        <p class="text-sm text-[#94A3B8] max-w-md leading-relaxed">
+          Designing autonomous multi-step execution pipelines that connect LLMs, Model Context Protocol (MCP) servers, and headless browsers directly to enterprise tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-block">
+        <!-- 3 Automation Pillars -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 sm:p-6 bg-[#09090B] border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex flex-col justify-between space-y-5">
+            <div>
+              <div class="font-mono text-[10px] text-[#38BDF8] uppercase tracking-widest mb-2">01 · MCP Servers</div>
+              <h3 class="font-display font-semibold text-lg text-white mb-2">Claude + Excel MCP</h3>
+              <p class="text-xs text-[#94A39C] leading-relaxed">
+                Direct schema-validated spreadsheet read/write pipelines converting unstructured clinical &amp; business conversations into live Excel workbooks.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-white/70 pt-3 border-t border-white/10">Zero Manual Entry</div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-[#09090B] border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex flex-col justify-between space-y-5">
+            <div>
+              <div class="font-mono text-[10px] text-[#38BDF8] uppercase tracking-widest mb-2">02 · Coding Agents</div>
+              <h3 class="font-display font-semibold text-lg text-white mb-2">Claude &amp; Codex Workflows</h3>
+              <p class="text-xs text-[#94A39C] leading-relaxed">
+                Agentic codebase orchestration, automated test verification, and skill-driven multi-agent development workflows for rapid feature shipping.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-white/70 pt-3 border-t border-white/10">Autonomous Dev Loops</div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-[#09090B] border border-white/10 hover:border-[#38BDF8]/50 transition-colors flex flex-col justify-between space-y-5">
+            <div>
+              <div class="font-mono text-[10px] text-[#38BDF8] uppercase tracking-widest mb-2">03 · Browser Agents</div>
+              <h3 class="font-display font-semibold text-lg text-white mb-2">MS Playwright Execution</h3>
+              <p class="text-xs text-[#94A39C] leading-relaxed">
+                Headless browser automation engines handling DOM state inspection, form autofill, virtual card checkout, and end-to-end regression suites.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-white/70 pt-3 border-t border-white/10">Headless DOM Control</div>
+          </div>
+        </div>
+
+        <!-- Interactive Automation Pipeline Console -->
+        <div class="lg:col-span-5 bg-[#09090B] border border-[#38BDF8]/30 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="font-mono text-xs text-[#38BDF8]">AUTOMATION // LIVE RUNNER</span>
+            <div class="flex gap-1.5">
+              <button onclick="runAutoPipeline('mcp')" id="autoBtnMcp" class="px-2.5 py-1 font-mono text-[10px] bg-[#38BDF8] text-[#09090B] font-semibold">MCP</button>
+              <button onclick="runAutoPipeline('codex')" id="autoBtnCodex" class="px-2.5 py-1 font-mono text-[10px] bg-white/10 text-[#94A3B8]">Codex</button>
+              <button onclick="runAutoPipeline('pw')" id="autoBtnPw" class="px-2.5 py-1 font-mono text-[10px] bg-white/10 text-[#94A3B8]">Playwright</button>
+            </div>
+          </div>
+
+          <pre id="autoConsole" class="font-mono text-[11px] text-[#94A3B8] bg-[#0D1117] p-4 border border-white/5 overflow-x-auto leading-relaxed min-h-[145px]">$ claude-mcp --server ms-excel
+[1] Listening to patient voice/text stream...
+[2] Extracted 6 structured clinical fields
+[3] Invoked tool: excel.append_row("Intake_2026.xlsx")
+<span class="text-[#38BDF8]">✓ Row committed in 310ms — 0 manual keystrokes</span></pre>
+
+          <div class="flex justify-between items-center font-mono text-[10px] text-[#94A3B8] pt-2 border-t border-white/10">
+            <span>Stack: Claude · Codex · MCP · Playwright</span>
+            <span class="text-[#38BDF8]">Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Sticky Asymmetric Experience & Leadership -->
+  <section id="experience" class="py-20 sm:py-24 lg:py-32 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <!-- Left Sticky Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5 reveal-block">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8] block">03 / Experience</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight leading-[1.08] text-white">
+          Research mindset.<br />
+          <span class="font-serif italic font-normal text-[#38BDF8] text-[1.08em]">Engineering practice.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-[#94A3B8] leading-relaxed max-w-md">
+          Building useful AI takes more than a model. My experience spans agentic chatbot integration, project management, full-stack web engineering, research analysis, and campus leadership.
+        </p>
+        <div class="pt-2">
+          <a href="mailto:rayyanakram290@gmail.com" class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#38BDF8] transition-colors">
+            <span>Connect via email</span>
+            <span class="text-[#38BDF8]">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Scrolling Experience Items -->
+      <div class="lg:col-span-7 divide-y divide-white/10">
+
+        <!-- Role 01 -->
+        <div class="pb-10 sm:pb-12 reveal-block">
+          <div class="flex items-center justify-between font-mono text-xs text-[#94A3B8] mb-3">
+            <span>2026 — PRESENT</span>
+            <span class="text-[#38BDF8]">01</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl sm:text-3xl text-white">Associate Software Developer / Project Manager</h3>
+          <div class="text-sm font-medium text-[#38BDF8] mt-1 mb-4 sm:mb-5">CNS Engineering</div>
+          <ul class="space-y-2 text-sm text-[#94A3B8] mb-6 list-disc list-inside leading-relaxed">
+            <li>Develop and maintain core software features while integrating <span class="text-white">agentic AI chatbots</span> to automate and enhance user workflows.</li>
+            <li>Lead associate project management responsibilities—guiding new products from concept to build and translating ideas into scoped engineering deliverables.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#94A3B8]">
+            <span class="tech-chip px-3 py-1">Agentic AI</span>
+            <span class="tech-chip px-3 py-1">Project Management</span>
+            <span class="tech-chip px-3 py-1">Python</span>
+            <span class="tech-chip px-3 py-1">Full-Stack</span>
+          </div>
+        </div>
+
+        <!-- Role 02 -->
+        <div class="py-10 sm:py-12 reveal-block">
+          <div class="flex items-center justify-between font-mono text-xs text-[#94A3B8] mb-3">
+            <span>2025</span>
+            <span class="text-[#38BDF8]">02</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl sm:text-3xl text-white">Software Developer Intern</h3>
+          <div class="text-sm font-medium text-[#38BDF8] mt-1 mb-4 sm:mb-5">CNS Engineering</div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed mb-6">
+            Contributed to production software modules, backend API integrations, and internal tooling—earning promotion to Associate Software Developer / Project Manager.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#94A3B8]">
+            <span class="tech-chip px-3 py-1">Software Development</span>
+            <span class="tech-chip px-3 py-1">REST APIs</span>
+            <span class="tech-chip px-3 py-1">B2B Systems</span>
+          </div>
+        </div>
+
+        <!-- Role 03 -->
+        <div class="py-10 sm:py-12 reveal-block">
+          <div class="flex items-center justify-between font-mono text-xs text-[#94A3B8] mb-3">
+            <span>2025 — 2026 · LEADERSHIP</span>
+            <span class="text-[#38BDF8]">03</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl sm:text-3xl text-white">President</h3>
+          <div class="text-sm font-medium text-[#38BDF8] mt-1 mb-4 sm:mb-5">FAST E-Commerce Society</div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed mb-6">
+            Led the executive team in organizing technical workshops, software competitions, and entrepreneurship events across FAST NUCES.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#94A3B8]">
+            <span class="tech-chip px-3 py-1">Executive Leadership</span>
+            <span class="tech-chip px-3 py-1">Technical Workshops</span>
+            <span class="tech-chip px-3 py-1">Entrepreneurship</span>
+          </div>
+        </div>
+
+        <!-- Role 04 -->
+        <div class="py-10 sm:py-12 reveal-block">
+          <div class="flex items-center justify-between font-mono text-xs text-[#94A3B8] mb-3">
+            <span>2024</span>
+            <span class="text-[#38BDF8]">04</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl sm:text-3xl text-white">Web Development Intern</h3>
+          <div class="text-sm font-medium text-[#38BDF8] mt-1 mb-4 sm:mb-5">ShopDev (XStak Inc.)</div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed mb-6">
+            Developed and optimized e-commerce web features using JavaScript and modern frontend tools, improving page interactivity and user experiences.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#94A3B8]">
+            <span class="tech-chip px-3 py-1">JavaScript</span>
+            <span class="tech-chip px-3 py-1">E-Commerce</span>
+            <span class="tech-chip px-3 py-1">Frontend Architecture</span>
+          </div>
+        </div>
+
+        <!-- Role 05 -->
+        <div class="pt-10 sm:pt-12 reveal-block">
+          <div class="flex items-center justify-between font-mono text-xs text-[#94A3B8] mb-3">
+            <span>INTERNSHIP</span>
+            <span class="text-[#38BDF8]">05</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl sm:text-3xl text-white">Research Analyst Intern</h3>
+          <div class="text-sm font-medium text-[#38BDF8] mt-1 mb-4 sm:mb-5">Subabb</div>
+          <p class="text-sm text-[#94A3B8] leading-relaxed mb-6">
+            Conducted structured market, product, and data research to synthesize actionable insights supporting strategic product decisions.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-[#94A3B8]">
+            <span class="tech-chip px-3 py-1">Research Analysis</span>
+            <span class="tech-chip px-3 py-1">Data Synthesis</span>
+            <span class="tech-chip px-3 py-1">Product Strategy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: About, Education & Portrait -->
+  <section id="about" class="py-20 sm:py-24 lg:py-32 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+      <!-- Left Editorial Context + Education -->
+      <div class="lg:col-span-7 space-y-6 reveal-block">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8] block">04 / A Little Context</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight leading-[1.1] text-white">
+          Curious about models.<br />
+          Careful about systems.
+        </h2>
+
+        <p class="text-base sm:text-lg text-white/90 leading-relaxed pt-2">
+          I'm a <span class="text-[#38BDF8]">FAST NUCES</span> Computer Science graduate working at the intersection of Generative AI engineering, automation pipelines, and full-stack software development in Lahore.
+        </p>
+
+        <p class="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+          I enjoy understanding how a system behaves end-to-end — from fine-tuning Vision-Language Models with QLoRA and training CycleGAN networks in PyTorch to wiring Claude &amp; Codex MCP servers and building 3D browser games.
+        </p>
+
+        <!-- Education Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+          <div class="p-5 bg-[#0F1117] border border-white/10">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#38BDF8] mb-1">University</div>
+            <div class="font-display font-semibold text-lg text-white">FAST NUCES</div>
+            <div class="text-xs text-[#94A3B8] mt-1">BSc Computer Science · Lahore</div>
+            <div class="text-[11px] font-mono text-[#94A3B8] mt-3 leading-relaxed">
+              Generative AI, Deep Learning, AI, Algorithms, Databases, Cloud Computing
+            </div>
+          </div>
+
+          <div class="p-5 bg-[#0F1117] border border-white/10">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#38BDF8] mb-1">2020 — 2022</div>
+            <div class="font-display font-semibold text-lg text-white">Aitchison College, Lahore</div>
+            <div class="text-xs text-[#94A3B8] mt-1">Cambridge A Levels</div>
+            <div class="text-[11px] font-mono text-[#94A3B8] mt-3 leading-relaxed">
+              Physics, Chemistry, Mathematics
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Portrait Frame with Instant Photo Selector -->
+      <div class="lg:col-span-5 reveal-block">
+        <div class="max-w-sm mx-auto lg:ml-auto">
+          <div class="relative aspect-[4/5] bg-[#0D131F] border border-white/15 overflow-hidden group">
+            <img
+              id="profileImg"
+              src="profile pic.jpg"
+              alt="Muhammad Rayyan Akram"
+              class="w-full h-full object-cover object-top"
+            />
+            <div id="photoFallback" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#0E172A] to-[#09090B] subtle-grid">
+              <div class="w-20 h-20 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 flex items-center justify-center font-display font-bold text-2xl text-[#38BDF8] mb-4">
+                MRA
+              </div>
+              <div class="font-display font-semibold text-lg text-white">Muhammad Rayyan Akram</div>
+              <div class="font-mono text-[11px] text-[#94A3B8] mt-1 mb-5">Lahore, Pakistan</div>
+              <label class="cursor-pointer px-4 py-2 border border-[#38BDF8]/50 hover:bg-[#38BDF8] hover:text-[#09090B] text-[#38BDF8] font-mono text-[11px] transition-colors">
+                Select profile pic.jpg ↗
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event)" />
+              </label>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 text-xs">
+            <span class="text-white font-medium">Muhammad Rayyan Akram</span>
+            <label class="cursor-pointer font-mono text-[10px] tracking-widest uppercase text-[#38BDF8] hover:underline">
+              Load Photo ↗
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalPhoto(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 05: Technical Stack & Spoken Languages -->
+  <section id="skills" class="py-20 sm:py-24 lg:py-32 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
+      <div class="mb-12 sm:mb-14 reveal-block">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8] block mb-3">05 / Capabilities</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight text-white">The tools follow the problem.</h2>
+      </div>
+
+      <!-- 3-Column Architectural Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10 reveal-block">
+
+        <!-- Column 1: AI, Agents & Automation -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <svg class="w-6 h-6 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/>
+            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/>
+          </svg>
+          <h3 class="font-display font-semibold text-xl text-white">AI, agents &amp; automation</h3>
+          <ul class="space-y-3 text-sm text-[#94A3B8]">
+            <li>Python</li>
+            <li>PyTorch &amp; Hugging Face</li>
+            <li>Vision-Language Models (QLoRA)</li>
+            <li>Generative AI &amp; Deep Learning</li>
+            <li>Claude · Codex · MCP Servers</li>
+            <li>Workflow Automation &amp; MS Playwright</li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Software & Game Engineering -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <svg class="w-6 h-6 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <h3 class="font-display font-semibold text-xl text-white">Software &amp; delivery</h3>
+          <ul class="space-y-3 text-sm text-[#94A3B8]">
+            <li>React · Next.js · Angular</li>
+            <li>Node.js &amp; RESTful APIs</li>
+            <li>JavaScript · TypeScript</li>
+            <li>C++ · C · C#</li>
+            <li>PostgreSQL &amp; SQL</li>
+            <li>Three.js / WebGL · Git · Ubuntu · Figma</li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Vision & Languages Spoken -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <svg class="w-6 h-6 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <h3 class="font-display font-semibold text-xl text-white">Vision &amp; languages</h3>
+          <ul class="space-y-3 text-sm text-[#94A3B8]">
+            <li>CycleGAN (ResNet &amp; PatchGAN)</li>
+            <li>OpenCV &amp; Computer Vision</li>
+            <li>Mixed-Precision Model Training</li>
+            <li class="pt-2 border-t border-white/10 text-white font-medium">Spoken Languages</li>
+            <li>English — Fluent / Professional</li>
+            <li>Urdu — Native / Bilingual</li>
+            <li>Punjabi — Conversational</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Footer (No Form) -->
+  <footer id="contact" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-white/10">
+        <div class="space-y-4 max-w-xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">06 / Direct Contact</span>
+          <h2 class="font-display font-semibold text-3xl sm:text-5xl tracking-tight text-white">
+            Have a system to build? <span class="font-serif italic font-normal text-[#38BDF8]">Let's talk.</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 font-mono text-xs">
+          <a href="mailto:rayyanakram290@gmail.com" class="px-5 py-3.5 bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#09090B] font-semibold transition-colors text-center">
+            rayyanakram290@gmail.com ↗
+          </a>
+          <a href="https://linkedin.com/in/rayyanakram" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 border border-white/15 hover:border-[#38BDF8] text-white transition-colors text-center">
+            linkedin.com/in/rayyanakram ↗
+          </a>
+          <a href="tel:+923242004114" class="px-5 py-3.5 border border-white/15 hover:border-[#38BDF8] text-[#94A3B8] hover:text-white transition-colors text-center">
+            +92 324 2004114
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#94A3B8] text-center sm:text-left">
+        <div>© 2026 Muhammad Rayyan Akram · Lahore, Pakistan</div>
+        <div>Generative AI · Automation · Full-Stack Engineering</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Handle missing local image gracefully in sandboxed previews
+    const profileImg = document.getElementById('profileImg');
+    const photoFallback = document.getElementById('photoFallback');
+    profileImg.addEventListener('error', () => {
+      profileImg.classList.add('hidden');
+      photoFallback.classList.remove('hidden');
+      photoFallback.classList.add('flex');
+    });
+
+    function previewLocalPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        profileImg.src = e.target.result;
+        profileImg.classList.remove('hidden');
+        photoFallback.classList.add('hidden');
+        photoFallback.classList.remove('flex');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    // Hero Staggered Entrance
+    gsap.from('.hero-anim', {
+      y: 28,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    // Section Scroll Reveals
+    gsap.utils.toArray('.reveal-block').forEach((el) => {
+      gsap.from(el, {
+        y: 32,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%'
+        }
+      });
+    });
+
+    // Interactive Engineering Field Notes Switcher
+    const notes = [
+      {
+        count: '01 — 04',
+        label: 'Agentic Systems & Automation',
+        title: 'Claude · Codex · MCPs',
+        sub: 'tool orchestration · excel mcp · playwright'
+      },
+      {
+        count: '02 — 04',
+        label: 'Generative AI',
+        title: 'VLM QLoRA + CycleGAN',
+        sub: '4-bit PEFT parsing · ResNet sketch-to-photo'
+      },
+      {
+        count: '03 — 04',
+        label: 'Software Engineering',
+        title: 'SahulatKar · PlayOps · Surreal',
+        sub: 'next.js · react · node.js · postgresql'
+      },
+      {
+        count: '04 — 04',
+        label: 'Game Development',
+        title: '3D WebGL Drift & FPS',
+        sub: 'three.js · vehicle physics · 60fps browser'
+      }
+    ];
+
+    function switchNote(idx) {
+      const n = notes[idx];
+      document.getElementById('noteCounter').textContent = n.count;
+      document.getElementById('noteLabel').textContent = n.label;
+      document.getElementById('noteTitle').textContent = n.title;
+      document.getElementById('noteSub').textContent = n.sub;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('tabNote' + i);
+        btn.className = i === idx
+          ? 'text-left text-white flex items-center gap-2 py-0.5'
+          : 'text-left text-[#94A3B8] hover:text-white flex items-center gap-2 py-0.5 transition-colors';
+      }
+    }
+
+    // SahulatKar Headless Checkout Simulation
+    function simulateCheckout() {
+      const badge = document.getElementById('pwBadge');
+      badge.textContent = 'Running...';
+      setTimeout(() => {
+        badge.textContent = 'Completed ✓';
+      }, 750);
+    }
+
+    // CycleGAN Synthesis Range
+    document.getElementById('cycleRange').addEventListener('input', (e) => {
+      const v = e.target.value;
+      document.getElementById('cycleVal').textContent = 'Synthesis: ' + v + '%';
+      document.getElementById('cyclePhoto').style.opacity = v / 100;
+    });
+
+    // PlayOps Interactive Slot & RBAC Toggle
+    let playopsOwnerView = true;
+    function toggleSlot(btn) {
+      const isBooked = btn.dataset.booked === 'true';
+      const titleEl = btn.querySelector('div:first-child');
+      const statusEl = btn.querySelector('div:last-child');
+      if (isBooked) {
+        btn.dataset.booked = 'false';
+        btn.className = 'p-2.5 border border-white/15 bg-[#09090B] text-left hover:border-[#38BDF8]/50 transition-colors';
+        titleEl.className = 'text-[10px] text-[#94A3B8]';
+        statusEl.className = 'text-[#94A3B8] text-[11px] mt-0.5';
+        statusEl.textContent = 'Available · Tap';
+      } else {
+        btn.dataset.booked = 'true';
+        btn.className = 'p-2.5 border border-[#38BDF8]/50 bg-[#0D131F] text-left transition-colors';
+        titleEl.className = 'text-[10px] text-[#38BDF8]';
+        statusEl.className = 'text-white text-[11px] mt-0.5';
+        statusEl.textContent = 'Booked · Adv Paid';
+      }
+      updatePlayOpsSummary();
+    }
+
+    function togglePlayOpsRole() {
+      playopsOwnerView = !playopsOwnerView;
+      document.getElementById('playopsRoleBtn').textContent = playopsOwnerView ? 'RBAC: Owner' : 'RBAC: Player';
+      updatePlayOpsSummary();
+    }
+
+    function updatePlayOpsSummary() {
+      const bookedCount = document.querySelectorAll('#playopsSlots button[data-booked="true"]').length;
+      document.getElementById('playopsCount').textContent = bookedCount + ' / 4';
+      const summaryEl = document.getElementById('playopsSummary');
+      if (playopsOwnerView) {
+        summaryEl.textContent = 'Advance Collected: PKR ' + (bookedCount * 2000).toLocaleString();
+      } else {
+        summaryEl.textContent = bookedCount > 0 ? 'Slot Confirmed · 50% Deposit' : 'Select a court slot';
+      }
+    }
+
+    // Automation Pipeline Runner Console
+    function runAutoPipeline(type) {
+      const consoleEl = document.getElementById('autoConsole');
+      ['autoBtnMcp', 'autoBtnCodex', 'autoBtnPw'].forEach((id) => {
+        document.getElementById(id).className = 'px-2.5 py-1 font-mono text-[10px] bg-white/10 text-[#94A3B8]';
+      });
+      if (type === 'mcp') {
+        document.getElementById('autoBtnMcp').className = 'px-2.5 py-1 font-mono text-[10px] bg-[#38BDF8] text-[#09090B] font-semibold';
+        consoleEl.innerHTML = `$ claude-mcp --server ms-excel
+[1] Listening to patient voice/text stream...
+[2] Extracted 6 structured clinical fields
+[3] Invoked tool: excel.append_row("Intake_2026.xlsx")
+<span class="text-[#38BDF8]">✓ Row committed in 310ms — 0 manual keystrokes</span>`;
+      } else if (type === 'codex') {
+        document.getElementById('autoBtnCodex').className = 'px-2.5 py-1 font-mono text-[10px] bg-[#38BDF8] text-[#09090B] font-semibold';
+        consoleEl.innerHTML = `$ codex-agent --orchestrate feature-spec
+[1] Scoped API endpoints & PostgreSQL schema
+[2] Generated typed React + Node.js modules
+[3] Executed automated integration test suite
+<span class="text-[#38BDF8]">✓ Build verified — 14/14 assertions passed</span>`;
+      } else {
+        document.getElementById('autoBtnPw').className = 'px-2.5 py-1 font-mono text-[10px] bg-[#38BDF8] text-[#09090B] font-semibold';
+        consoleEl.innerHTML = `$ playwright-exec --headless merchant-checkout
+[1] Provisioned SahulatKar virtual card •••• 4829
+[2] Filled merchant checkout DOM fields
+[3] Verified 3x BNPL installment authorization
+<span class="text-[#38BDF8]">✓ Checkout settled autonomously in 1.4s</span>`;
+      }
+    }
+  </script>
+</body>
+</html>
